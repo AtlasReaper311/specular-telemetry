@@ -35,6 +35,9 @@ jobs:
           cache: "npm"
           cache-dependency-path: worker/package-lock.json
 
+      - name: Check the production publish gate
+        run: node --test test/publish-gate.test.mjs
+
       - name: Validate edge Worker
         working-directory: worker
         run: |
